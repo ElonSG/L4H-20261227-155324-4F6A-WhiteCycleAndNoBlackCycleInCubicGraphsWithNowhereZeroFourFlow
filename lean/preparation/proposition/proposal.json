@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $ G $ be a cubic graph",
+      "id": "graph",
+      "lean_fragment": "∀ (V E : Type) [Fintype V] [Fintype E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a cubic graph",
+      "id": "vertices",
+      "lean_fragment": "Nonempty V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a cubic graph",
+      "id": "cubic",
+      "lean_fragment": "(∀ v, degree Finset.univ v = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nowhere-zero $ 4 $-flow",
+      "id": "bounds",
+      "lean_fragment": "f e ≠ 0 ∧ -3 ≤ f e ∧ f e ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a nz-$ 4 $-flow",
+      "id": "flow",
+      "lean_fragment": "flow Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G-e $ has a nz-$ 4 $-flow be colored white",
+      "id": "white",
+      "lean_fragment": "let white := fun e : E => flow (Finset.univ.erase e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G-e $ does not have a nz-$ 4 $-flow be colored black",
+      "id": "black",
+      "lean_fragment": "¬ white e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ 2 $-regular graph",
+      "id": "regular",
+      "lean_fragment": "C.Nonempty ∧ (∀ v, degree C v = 0 ∨ degree C v = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a connected $ 2 $-regular graph",
+      "id": "connected",
+      "lean_fragment": "∀ U : Set V, (∀ e ∈ C, a e ∈ U ↔ b e ∈ U) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a connected $ 2 $-regular graph",
+      "id": "component",
+      "lean_fragment": "∀ e ∈ C, ∀ d ∈ C, (a e ∈ U ↔ a d ∈ U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains a white cycle",
+      "id": "whitecycle",
+      "lean_fragment": "∃ C, cycle C ∧ ∀ e ∈ C, white e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "but not a black cycle",
+      "id": "blackcycle",
+      "lean_fragment": "¬ ∃ C, cycle C ∧ ∀ e ∈ C, ¬ white e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture predicts a cycle formed by individually removable edges and excludes cycles made entirely of the remaining edges.",
+      "credit": "Arthur Hoffmann-Ostenhof proposed both conclusions together in September 2026. His 2020 conjecture asks only for a single white edge. Elias Badalov reports that every specified cycle of length three through nine has a white edge. This leaves both the unrestricted exclusion and the white cycle assertion to be settled.",
+      "motivation": "After deleting one edge, can a new choice of flow restore conservation everywhere? Color the edges by this test.",
+      "statement": "Let $G$ be a nonempty finite cubic multigraph with a nowhere-zero $4$-flow. Color an edge $e$ white if $G-e$ admits a nowhere-zero $4$-flow and black otherwise. Then $G$ has an all-white cycle and has no all-black cycle.",
+      "title": "Black and White Cycle Conjecture for cubic graphs"
+    },
+    "zh": {
+      "contribution": "猜想断言白边中能找到一个圈，而每个圈又都至少有一条白边。",
+      "credit": "Arthur Hoffmann-Ostenhof 于 2026 年 9 月一并提出这两项断言。他在 2020 年提出的猜想只要求存在一条白边。 Elias Badalov 的预印本报告，任取一个长度为三至九的圈，其中至少有一条白边。任意长度的排除问题与全白圈的存在性仍待解决。",
+      "motivation": "每次只删一条边，允许在剩下的图上重新选择流。通过这个检验的边能组成怎样的子图？",
+      "statement": "设 $G$ 是有无处为零的 $4$-流的非空有限三正则多重图。删去边 $e$ 后，若 $G-e$ 仍有无处为零的 $4$-流，就把 $e$ 染白，否则染黑。猜想 $G$ 中存在全白圈，且没有全黑圈。",
+      "title": "三正则图的黑白圈猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-155324-4F6A-WhiteCycleAndNoBlackCycleInCubicGraphsWithNowhereZeroFourFlow",
+  "review_scope": {
+    "boundary_cases": "The graph can be disconnected. The vertex set is nonempty. Parallel edges can form a two-edge cycle. A loop contributes twice to the degree and once to each side of the conservation equation.",
+    "correspondence": {
+      "conclusion": "There is a white cycle and no black cycle, for the same graph and the same edge coloring.",
+      "correspondence": "The initial flow is on all edges. Each test for whiteness quantifies a fresh flow after deletion. Within a cycle all tested edges must have the specified color.",
+      "definitions": "The endpoint maps give a reference orientation. Signs allow both flow directions. Only the retained edges occur in either sum. A set of edges is connected on its incident vertices if every vertex partition crossed by no retained edge puts all those vertices together.",
+      "hypotheses": "A cycle is a nonempty connected 2-regular subgraph. Parallel edges are allowed, and a loop contributes two to degree. A nowhere-zero $4$-flow assigns nonzero integers of absolute value at most three to oriented edges, balancing inflow and outflow at each vertex. The graph need not be connected.",
+      "reviewer": "site-review-xhoCxugMI2-BOC0QAh4ddMCQtZ6_Yox5GlUsA3ttpaU",
+      "scope": "The source defines a cycle as a connected two-regular graph. We use finite multigraphs with at least one vertex. Distinct edges can have the same ends. The empty vertex set would make the degree and flow conditions vacuous and exclude every cycle. The edge color convention is documented separately in the definition entry.",
+      "source_statement": "Let $G$ be a nonempty finite cubic multigraph with a nowhere-zero $4$-flow. Color an edge $e$ white if $G-e$ admits a nowhere-zero $4$-flow and black otherwise. Then $G$ has an all-white cycle and has no all-black cycle."
+    },
+    "dependencies": "Finite sums, integer inequalities, finite edge sets and partitions of vertices.",
+    "domains": "Finite nonempty cubic multigraphs, integer flows and edge subsets.",
+    "nonvacuity": "Two vertices joined by three parallel edges admit a nowhere-zero 4-flow with all three reference orientations the same and values 1, 1 and −2.",
+    "preparer": "site-publication-988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+    "reviewer": "site-review-xhoCxugMI2-BOC0QAh4ddMCQtZ6_Yox5GlUsA3ttpaU",
+    "source_sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425",
+    "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Hoffmann-Ostenhof"
+    ],
+    "locator": "Black and White Cycle Conjecture, Conjecture paragraph and the following Used terminology paragraph",
+    "path": "README.md",
+    "prior_credit": "Arthur Hoffmann-Ostenhof proposed both conclusions together in September 2026. His 2020 conjecture asks only for a single white edge. Elias Badalov reports that every specified cycle of length three through nine has a white edge. This leaves both the unrestricted exclusion and the white cycle assertion to be settled.",
+    "revision": "988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+    "sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425"
+  },
+  "source_digest": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425",
+  "sources": {
+    "README.md": {
+      "sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Data.Int.Order.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]\n    (a b : E → V), Nonempty V →\n    let degree := fun (D : Finset E) (v : V) =>\n      ∑ e ∈ D, ((if a e = v then 1 else 0 : ℕ) + (if b e = v then 1 else 0))\n    let flow := fun D : Finset E =>\n      ∃ f : E → ℤ, (∀ e ∈ D, f e ≠ 0 ∧ -3 ≤ f e ∧ f e ≤ 3) ∧\n        ∀ v : V, (∑ e ∈ D, if a e = v then f e else 0) =\n          ∑ e ∈ D, if b e = v then f e else 0\n    let cycle := fun C : Finset E =>\n      C.Nonempty ∧ (∀ v, degree C v = 0 ∨ degree C v = 2) ∧\n      ∀ U : Set V, (∀ e ∈ C, a e ∈ U ↔ b e ∈ U) →\n        ∀ e ∈ C, ∀ d ∈ C, (a e ∈ U ↔ a d ∈ U)\n    let white := fun e : E => flow (Finset.univ.erase e)\n    (∀ v, degree Finset.univ v = 3) → flow Finset.univ →\n      (∃ C, cycle C ∧ ∀ e ∈ C, white e) ∧\n      ¬ ∃ C, cycle C ∧ ∀ e ∈ C, ¬ white e\n",
+    "state": "preparing",
+    "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7"
+  },
+  "target_id": "proposition"
+}
