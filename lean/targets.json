@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-155324-4F6A-WhiteCycleAndNoBlackCycleInCubicGraphsWithNowhereZeroFourFlow",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7",
+      "source": {
+        "revision": "988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+        "path": "README.md",
+        "sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425",
+        "authors": [
+          "Arthur Hoffmann-Ostenhof"
+        ],
+        "locator": "Black and White Cycle Conjecture, Conjecture paragraph and the following Used terminology paragraph",
+        "prior_credit": "Arthur Hoffmann-Ostenhof proposed both conclusions together in September 2026. His 2020 conjecture asks only for a single white edge. Elias Badalov reports that every specified cycle of length three through nine has a white edge. This leaves both the unrestricted exclusion and the white cycle assertion to be settled."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a nonempty finite cubic multigraph with a nowhere-zero $4$-flow. Color an edge $e$ white if $G-e$ admits a nowhere-zero $4$-flow and black otherwise. Then $G$ has an all-white cycle and has no all-black cycle.",
+          "title": "Black and White Cycle Conjecture for cubic graphs",
+          "value": "This asks whether individually removable edges contain a cycle while the remaining edges form a forest."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有无处为零的 $4$-流的非空有限三正则多重图。删去边 $e$ 后，若 $G-e$ 仍有无处为零的 $4$-流，就把 $e$ 染白，否则染黑。猜想 $G$ 中存在全白圈，且没有全黑圈。",
+          "title": "三正则图的黑白圈猜想",
+          "value": "猜想要求可单独删除的边中能找到一个圈，且其余边组成森林。"
+        }
+      }
+    }
+  }
 }
