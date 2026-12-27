@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7",
-      "source": {
-        "revision": "988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
-        "path": "README.md",
-        "sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425",
-        "authors": [
-          "Arthur Hoffmann-Ostenhof"
-        ],
-        "locator": "Black and White Cycle Conjecture, Conjecture paragraph and the following Used terminology paragraph",
-        "prior_credit": "Arthur Hoffmann-Ostenhof proposed both conclusions together in September 2026. His 2020 conjecture asks only for a single white edge. Elias Badalov reports that every specified cycle of length three through nine has a white edge. This leaves both the unrestricted exclusion and the white cycle assertion to be settled."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a nonempty finite cubic multigraph with a nowhere-zero $4$-flow. Color an edge $e$ white if $G-e$ admits a nowhere-zero $4$-flow and black otherwise. Then $G$ has an all-white cycle and has no all-black cycle.",
@@ -35,7 +23,43 @@
           "title": "三正则图的黑白圈猜想",
           "value": "猜想要求可单独删除的边中能找到一个圈，且其余边组成森林。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The graph can be disconnected. The vertex set is nonempty. Parallel edges can form a two-edge cycle. A loop contributes twice to the degree and once to each side of the conservation equation.",
+        "correspondence": {
+          "conclusion": "There is a white cycle and no black cycle, for the same graph and the same edge coloring.",
+          "correspondence": "The initial flow is on all edges. Each test for whiteness quantifies a fresh flow after deletion. Within a cycle all tested edges must have the specified color.",
+          "definitions": "The endpoint maps give a reference orientation. Signs allow both flow directions. Only the retained edges occur in either sum. A set of edges is connected on its incident vertices if every vertex partition crossed by no retained edge puts all those vertices together.",
+          "hypotheses": "A cycle is a nonempty connected 2-regular subgraph. Parallel edges are allowed, and a loop contributes two to degree. A nowhere-zero $4$-flow assigns nonzero integers of absolute value at most three to oriented edges, balancing inflow and outflow at each vertex. The graph need not be connected.",
+          "reviewer": "site-review-xhoCxugMI2-BOC0QAh4ddMCQtZ6_Yox5GlUsA3ttpaU",
+          "scope": "The source defines a cycle as a connected two-regular graph. We use finite multigraphs with at least one vertex. Distinct edges can have the same ends. The empty vertex set would make the degree and flow conditions vacuous and exclude every cycle. The edge color convention is documented separately in the definition entry.",
+          "source_statement": "Let $G$ be a nonempty finite cubic multigraph with a nowhere-zero $4$-flow. Color an edge $e$ white if $G-e$ admits a nowhere-zero $4$-flow and black otherwise. Then $G$ has an all-white cycle and has no all-black cycle."
+        },
+        "dependencies": "Finite sums, integer inequalities, finite edge sets and partitions of vertices.",
+        "domains": "Finite nonempty cubic multigraphs, integer flows and edge subsets.",
+        "evidence": {
+          "audit_sha256": "7de42fd7bcce72315a07edf54de83f55425b737e3c5d346578378cf91f4a1838",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56753f0db9c4190839f60935d3e236b9f233f9a3bbb0a017468eecc769588936"
+        },
+        "nonvacuity": "Two vertices joined by three parallel edges admit a nowhere-zero 4-flow with all three reference orientations the same and values 1, 1 and −2.",
+        "preparer": "site-publication-988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+        "reviewer": "site-review-xhoCxugMI2-BOC0QAh4ddMCQtZ6_Yox5GlUsA3ttpaU",
+        "source_sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425",
+        "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7"
+      },
+      "source": {
+        "authors": [
+          "Arthur Hoffmann-Ostenhof"
+        ],
+        "locator": "Black and White Cycle Conjecture, Conjecture paragraph and the following Used terminology paragraph",
+        "path": "README.md",
+        "prior_credit": "Arthur Hoffmann-Ostenhof proposed both conclusions together in September 2026. His 2020 conjecture asks only for a single white edge. Elias Badalov reports that every specified cycle of length three through nine has a white edge. This leaves both the unrestricted exclusion and the white cycle assertion to be settled.",
+        "revision": "988524ef99b454de52d1d6ef8e62cfe42c4a1d85",
+        "sha256": "595bb6266d4924e989f8a1c4f419158207c1b7a9818eef0a419dd645bbc92425"
+      },
+      "state": "ready",
+      "target_digest": "dd5fade82e1f9432bf5f665e2f7a176753b5bbb7fd805a8f5f2c6112cdcec8e7"
     }
   }
 }
