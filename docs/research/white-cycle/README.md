@@ -35,3 +35,7 @@ rustc +1.95.0 --edition=2021 -C overflow-checks=yes -D warnings -O check-matchin
 ~~~
 
 Codex GPT-6 research agents derived the matching criterion, constructed its separating witness, and checked the finite exterior family. The coordinator independently enumerated the witness matchings, replayed the outgoing files and checked the argument against the admitted integer-flow semantics. Original contributions are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Full Lean certificate for the separating example
+
+[OddOnlyWhite.lean](OddOnlyWhite.lean) verifies both integer flows, the exact list of all perfect matchings containing the marked edge, and the complementary cycle partitions, including the location of the endpoints. It also checks that every cut with at least two vertices on each side has size at least four. The verification checks one representative per cut by omitting vertex 11 from the chosen side. Lean 4.35.0 at the pinned Mathlib revision passed with warnings treated as errors and the kernel checker replayed the module. This formalizes the properties of the concrete witness.
